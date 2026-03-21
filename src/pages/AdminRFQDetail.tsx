@@ -2,24 +2,24 @@ import AppLayout from '@/components/AppLayout';
 import StatusBadge from '@/components/StatusBadge';
 import StatusTracker from '@/components/StatusTracker';
 import { useRFQ } from '@/contexts/RFQContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ALL_STATUSES, OrderStatus, ORDER_STATUS_CONFIG } from '@/types/manufacturing';
-import { ArrowLeft, FileText, Upload, Send, CheckCircle } from 'lucide-react';
+import { ArrowLeft, FileText, Upload, Send, CheckCircle, ShieldCheck, ShieldX, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { useState } from 'react';
 
 const AdminRFQDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { rfqs, updateRFQ, updateStatus } = useRFQ();
+  const { user } = useAuth();
+  const { rfqs, updateRFQ, updateStatus, approveForProduction, payments } = useRFQ();
   const rfq = rfqs.find((r) => r.id === id);
+  const payment = payments.find((p) => p.orderId === id);
 
   if (!rfq) {
-    return (
-      <AppLayout>
-        <div className="text-center py-20 text-muted-foreground">RFQ not found</div>
-      </AppLayout>
-    );
+    return <AppLayout><div className="text-center py-20 text-muted-foreground">RFQ not found</div></AppLayout>;
   }
 
   const handleUpload = (docType: string) => {
@@ -32,8 +32,20 @@ const AdminRFQDetail = () => {
     const currentIdx = ALL_STATUSES.indexOf(rfq.status);
     if (currentIdx < ALL_STATUSES.length - 1) {
       const next = ALL_STATUSES[currentIdx + 1];
+      // Block production if not approved
+      if (next === 'in_production' && !rfq.approvedForProduction) {
+        toast.error('Order must be approved before starting production');
+        return;
+      }
       updateStatus(rfq.id, next);
       toast.success(`Status updated to ${ORDER_STATUS_CONFIG[next].label}`);
+    }
+  };
+
+  const handleApprove = () => {
+    if (user) {
+      approveForProduction(rfq.id, user.name);
+      toast.success('Order approved for production');
     }
   };
 
@@ -43,6 +55,8 @@ const AdminRFQDetail = () => {
     { key: 'bom', label: 'BOM Document', uploaded: rfq.bomUploaded },
     { key: 'wi', label: 'Work Instruction', uploaded: rfq.wiUploaded },
   ];
+
+  const canApprove = ['order_confirmed', 'sample_approved'].includes(rfq.status) && !rfq.approvedForProduction;
 
   return (
     <AppLayout>
@@ -59,10 +73,28 @@ const AdminRFQDetail = () => {
             </div>
             <p className="text-sm text-muted-foreground mt-1">{rfq.id} • {rfq.purchaserCompany} • {rfq.purchaserName}</p>
           </div>
-          <Button onClick={handleAdvanceStatus} size="sm" className="gap-2">
-            <Send className="w-3.5 h-3.5" /> Advance Status
-          </Button>
+          <div className="flex gap-2 flex-wrap">
+            {canApprove && (
+              <Button onClick={handleApprove} size="sm" variant="outline" className="gap-1 border-success text-success hover:bg-success/10">
+                <ShieldCheck className="w-3.5 h-3.5" /> Approve for Production
+              </Button>
+            )}
+            <Button onClick={handleAdvanceStatus} size="sm" className="gap-2">
+              <Send className="w-3.5 h-3.5" /> Advance Status
+            </Button>
+          </div>
         </div>
+
+        {/* Approval Status */}
+        {rfq.approvedForProduction && (
+          <div className="glass-card p-4 border-l-4 border-l-success">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-success" />
+              <span className="text-sm font-medium text-success">Approved for Production</span>
+              <span className="text-xs text-muted-foreground ml-2">by {rfq.approvedBy} on {rfq.approvedAt}</span>
+            </div>
+          </div>
+        )}
 
         <StatusTracker currentStatus={rfq.status} />
 
@@ -77,6 +109,15 @@ const AdminRFQDetail = () => {
                 <div><span className="text-muted-foreground">Delivery Date</span><p className="font-medium">{rfq.targetDeliveryDate}</p></div>
               </div>
               {rfq.pricing && <div><span className="text-muted-foreground">Pricing</span><p className="font-medium text-primary">{rfq.pricing}</p></div>}
+              {rfq.completedQuantity !== undefined && (
+                <div>
+                  <span className="text-muted-foreground">Completed</span>
+                  <p className="font-medium">{rfq.completedQuantity} / {rfq.expectedQuantity} ({Math.round((rfq.completedQuantity / rfq.expectedQuantity) * 100)}%)</p>
+                  <div className="w-full bg-muted rounded-full h-2 mt-1">
+                    <div className="h-2 rounded-full bg-primary" style={{ width: `${(rfq.completedQuantity / rfq.expectedQuantity) * 100}%` }} />
+                  </div>
+                </div>
+              )}
               {rfq.notes && <div><span className="text-muted-foreground">Notes</span><p className="mt-1 text-muted-foreground">{rfq.notes}</p></div>}
             </div>
           </div>
@@ -104,6 +145,59 @@ const AdminRFQDetail = () => {
               ))}
             </div>
           </div>
+
+          {/* BOM */}
+          {rfq.bom && rfq.bom.length > 0 && (
+            <div className="glass-card p-5 space-y-4 lg:col-span-2">
+              <h3 className="text-sm font-semibold text-foreground">Bill of Materials (BOM)</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border bg-muted/50">
+                      <th className="text-left p-2 font-medium text-muted-foreground">Material</th>
+                      <th className="text-left p-2 font-medium text-muted-foreground">Qty/Unit</th>
+                      <th className="text-left p-2 font-medium text-muted-foreground">Unit</th>
+                      <th className="text-left p-2 font-medium text-muted-foreground">Total Required</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rfq.bom.map((item, i) => (
+                      <tr key={i} className="border-b border-border last:border-0">
+                        <td className="p-2 font-medium">{item.materialName}</td>
+                        <td className="p-2">{item.quantityPerUnit}</td>
+                        <td className="p-2 text-muted-foreground">{item.unit}</td>
+                        <td className="p-2 font-medium">{(item.quantityPerUnit * rfq.expectedQuantity).toLocaleString()} {item.unit}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* Payment Info */}
+          {payment && (
+            <div className="glass-card p-5 space-y-4 lg:col-span-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-foreground">Payment Status</h3>
+                <span className={`status-badge ${
+                  payment.status === 'completed' ? 'bg-success/15 text-success' :
+                  payment.status === 'partial' ? 'bg-warning/15 text-warning' :
+                  'bg-destructive/15 text-destructive'
+                }`}>
+                  {payment.status.charAt(0).toUpperCase() + payment.status.slice(1)}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-4 text-sm">
+                <div><p className="text-muted-foreground">Total</p><p className="font-semibold">₹{payment.totalAmount.toLocaleString()}</p></div>
+                <div><p className="text-muted-foreground">Paid</p><p className="font-semibold text-success">₹{payment.paidAmount.toLocaleString()}</p></div>
+                <div><p className="text-muted-foreground">Pending</p><p className="font-semibold text-warning">₹{(payment.totalAmount - payment.paidAmount).toLocaleString()}</p></div>
+              </div>
+              <div className="w-full bg-muted rounded-full h-2">
+                <div className={`h-2 rounded-full transition-all ${payment.status === 'completed' ? 'bg-success' : 'bg-primary'}`} style={{ width: `${(payment.paidAmount / payment.totalAmount) * 100}%` }} />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </AppLayout>
