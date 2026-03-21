@@ -31,6 +31,61 @@ export const ALL_STATUSES: OrderStatus[] = [
   'ready_for_dispatch', 'dispatched',
 ];
 
+export type PaymentStatus = 'pending' | 'partial' | 'completed';
+export type PaymentMode = 'upi' | 'bank' | 'cash';
+export type PurchaseRequestStatus = 'requested' | 'approved' | 'ordered';
+
+export interface Payment {
+  id: string;
+  orderId: string;
+  totalAmount: number;
+  paidAmount: number;
+  paymentMode: PaymentMode;
+  status: PaymentStatus;
+  payments: { date: string; amount: number; mode: PaymentMode; reference: string }[];
+}
+
+export interface BOMItem {
+  materialName: string;
+  quantityPerUnit: number;
+  unit: string;
+}
+
+export interface InventoryItem {
+  id: string;
+  name: string;
+  type: 'raw' | 'finished';
+  availableQuantity: number;
+  minimumThreshold: number;
+  unit: string;
+}
+
+export interface PurchaseRequest {
+  id: string;
+  materialName: string;
+  quantity: number;
+  unit: string;
+  supplierName: string;
+  status: PurchaseRequestStatus;
+  createdAt: string;
+  orderId?: string;
+}
+
+export interface Invoice {
+  id: string;
+  orderId: string;
+  productName: string;
+  clientName: string;
+  clientCompany: string;
+  quantity: number;
+  unitPrice: number;
+  subtotal: number;
+  gstRate: number;
+  gstAmount: number;
+  totalAmount: number;
+  createdAt: string;
+}
+
 export interface RFQ {
   id: string;
   productName: string;
@@ -44,12 +99,19 @@ export interface RFQ {
   purchaserName: string;
   purchaserCompany: string;
   pricing?: string;
+  unitPrice?: number;
   blueprintUploaded?: boolean;
   quotationUploaded?: boolean;
   bomUploaded?: boolean;
   wiUploaded?: boolean;
   sampleImages?: string[];
   dailyProduction?: { date: string; qty: number }[];
+  bom?: BOMItem[];
+  approvedForProduction?: boolean;
+  approvedBy?: string;
+  approvedAt?: string;
+  completedQuantity?: number;
+  invoiceGenerated?: boolean;
 }
 
 export interface User {

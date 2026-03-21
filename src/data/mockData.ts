@@ -1,4 +1,4 @@
-import { RFQ, User } from '@/types/manufacturing';
+import { RFQ, User, InventoryItem, PurchaseRequest, Payment, Invoice } from '@/types/manufacturing';
 
 export const mockUsers: User[] = [
   { id: '1', name: 'Rajesh Kumar', email: 'admin@factory.com', role: 'admin', company: 'ElectraWorks Pvt Ltd' },
@@ -19,10 +19,22 @@ export const mockRFQs: RFQ[] = [
     purchaserName: 'Priya Sharma',
     purchaserCompany: 'HomeAppliance Corp',
     pricing: '₹8,500 per unit',
+    unitPrice: 8500,
     blueprintUploaded: true,
     quotationUploaded: true,
     bomUploaded: true,
     wiUploaded: true,
+    approvedForProduction: true,
+    approvedBy: 'Rajesh Kumar',
+    approvedAt: '2026-02-26',
+    completedQuantity: 250,
+    bom: [
+      { materialName: 'Stainless Steel Sheet', quantityPerUnit: 2.5, unit: 'kg' },
+      { materialName: 'Touch Control Panel', quantityPerUnit: 1, unit: 'pcs' },
+      { materialName: 'LED Light Strip', quantityPerUnit: 2, unit: 'pcs' },
+      { materialName: 'Baffle Filter', quantityPerUnit: 1, unit: 'pcs' },
+      { materialName: 'Motor 1200m³/hr', quantityPerUnit: 1, unit: 'pcs' },
+    ],
     dailyProduction: [
       { date: '2026-02-28', qty: 45 },
       { date: '2026-03-01', qty: 52 },
@@ -43,10 +55,20 @@ export const mockRFQs: RFQ[] = [
     purchaserName: 'Priya Sharma',
     purchaserCompany: 'HomeAppliance Corp',
     pricing: '₹1,200 per unit',
+    unitPrice: 1200,
     blueprintUploaded: true,
     quotationUploaded: true,
     bomUploaded: true,
     wiUploaded: true,
+    approvedForProduction: true,
+    approvedBy: 'Rajesh Kumar',
+    approvedAt: '2026-02-27',
+    bom: [
+      { materialName: 'Stainless Steel 304 Sheet', quantityPerUnit: 0.8, unit: 'kg' },
+      { materialName: 'Heating Element 1500W', quantityPerUnit: 1, unit: 'pcs' },
+      { materialName: 'Cool-Touch Body Shell', quantityPerUnit: 1, unit: 'pcs' },
+      { materialName: 'Power Cord', quantityPerUnit: 1, unit: 'pcs' },
+    ],
   },
   {
     id: 'RFQ-003',
@@ -86,10 +108,22 @@ export const mockRFQs: RFQ[] = [
     purchaserName: 'Priya Sharma',
     purchaserCompany: 'HomeAppliance Corp',
     pricing: '₹7,200 per unit',
+    unitPrice: 7200,
     blueprintUploaded: true,
     quotationUploaded: true,
     bomUploaded: true,
     wiUploaded: true,
+    approvedForProduction: true,
+    approvedBy: 'Rajesh Kumar',
+    approvedAt: '2026-01-20',
+    completedQuantity: 300,
+    invoiceGenerated: true,
+    bom: [
+      { materialName: 'Stainless Steel Sheet', quantityPerUnit: 2.0, unit: 'kg' },
+      { materialName: 'Motor 1100m³/hr', quantityPerUnit: 1, unit: 'pcs' },
+      { materialName: 'Gesture Sensor Module', quantityPerUnit: 1, unit: 'pcs' },
+      { materialName: 'Black Powder Coat', quantityPerUnit: 0.5, unit: 'kg' },
+    ],
     dailyProduction: [
       { date: '2026-02-20', qty: 60 },
       { date: '2026-02-21', qty: 55 },
@@ -99,5 +133,72 @@ export const mockRFQs: RFQ[] = [
       { date: '2026-02-25', qty: 60 },
       { date: '2026-02-26', qty: 50 },
     ],
+  },
+];
+
+export const mockInventory: InventoryItem[] = [
+  { id: 'INV-001', name: 'Stainless Steel Sheet', type: 'raw', availableQuantity: 800, minimumThreshold: 500, unit: 'kg' },
+  { id: 'INV-002', name: 'Stainless Steel 304 Sheet', type: 'raw', availableQuantity: 200, minimumThreshold: 300, unit: 'kg' },
+  { id: 'INV-003', name: 'Touch Control Panel', type: 'raw', availableQuantity: 350, minimumThreshold: 100, unit: 'pcs' },
+  { id: 'INV-004', name: 'LED Light Strip', type: 'raw', availableQuantity: 600, minimumThreshold: 200, unit: 'pcs' },
+  { id: 'INV-005', name: 'Baffle Filter', type: 'raw', availableQuantity: 180, minimumThreshold: 100, unit: 'pcs' },
+  { id: 'INV-006', name: 'Motor 1200m³/hr', type: 'raw', availableQuantity: 120, minimumThreshold: 50, unit: 'pcs' },
+  { id: 'INV-007', name: 'Motor 1100m³/hr', type: 'raw', availableQuantity: 45, minimumThreshold: 50, unit: 'pcs' },
+  { id: 'INV-008', name: 'Heating Element 1500W', type: 'raw', availableQuantity: 500, minimumThreshold: 200, unit: 'pcs' },
+  { id: 'INV-009', name: 'Cool-Touch Body Shell', type: 'raw', availableQuantity: 400, minimumThreshold: 200, unit: 'pcs' },
+  { id: 'INV-010', name: 'Power Cord', type: 'raw', availableQuantity: 1500, minimumThreshold: 500, unit: 'pcs' },
+  { id: 'INV-011', name: 'Gesture Sensor Module', type: 'raw', availableQuantity: 30, minimumThreshold: 50, unit: 'pcs' },
+  { id: 'INV-012', name: 'Black Powder Coat', type: 'raw', availableQuantity: 100, minimumThreshold: 50, unit: 'kg' },
+  { id: 'INV-013', name: 'Premium Kitchen Chimney 90cm', type: 'finished', availableQuantity: 250, minimumThreshold: 50, unit: 'pcs' },
+  { id: 'INV-014', name: 'Wall-Mount Chimney 60cm', type: 'finished', availableQuantity: 300, minimumThreshold: 30, unit: 'pcs' },
+];
+
+export const mockPurchaseRequests: PurchaseRequest[] = [
+  { id: 'PR-001', materialName: 'Stainless Steel 304 Sheet', quantity: 500, unit: 'kg', supplierName: 'SteelMax India Pvt Ltd', status: 'approved', createdAt: '2026-03-05', orderId: 'RFQ-002' },
+  { id: 'PR-002', materialName: 'Motor 1100m³/hr', quantity: 100, unit: 'pcs', supplierName: 'MotorTech Industries', status: 'requested', createdAt: '2026-03-10' },
+  { id: 'PR-003', materialName: 'Gesture Sensor Module', quantity: 200, unit: 'pcs', supplierName: 'SensorWorks Ltd', status: 'ordered', createdAt: '2026-03-01' },
+];
+
+export const mockPayments: Payment[] = [
+  {
+    id: 'PAY-001',
+    orderId: 'RFQ-001',
+    totalAmount: 4250000,
+    paidAmount: 2125000,
+    paymentMode: 'bank',
+    status: 'partial',
+    payments: [
+      { date: '2026-02-25', amount: 1275000, mode: 'bank', reference: 'NEFT-20260225-001' },
+      { date: '2026-03-10', amount: 850000, mode: 'upi', reference: 'UPI-20260310-045' },
+    ],
+  },
+  {
+    id: 'PAY-002',
+    orderId: 'RFQ-005',
+    totalAmount: 2160000,
+    paidAmount: 2160000,
+    paymentMode: 'bank',
+    status: 'completed',
+    payments: [
+      { date: '2026-01-25', amount: 1080000, mode: 'bank', reference: 'NEFT-20260125-012' },
+      { date: '2026-02-28', amount: 1080000, mode: 'bank', reference: 'NEFT-20260228-008' },
+    ],
+  },
+];
+
+export const mockInvoices: Invoice[] = [
+  {
+    id: 'INV-2026-001',
+    orderId: 'RFQ-005',
+    productName: 'Wall-Mount Chimney 60cm',
+    clientName: 'Priya Sharma',
+    clientCompany: 'HomeAppliance Corp',
+    quantity: 300,
+    unitPrice: 7200,
+    subtotal: 2160000,
+    gstRate: 18,
+    gstAmount: 388800,
+    totalAmount: 2548800,
+    createdAt: '2026-03-01',
   },
 ];
