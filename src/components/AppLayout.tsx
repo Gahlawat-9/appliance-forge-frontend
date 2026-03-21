@@ -3,7 +3,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, FileText, Package, Truck, Factory,
-  LogOut, ClipboardList, Settings, User, ChevronLeft
+  LogOut, ClipboardList, Settings, User, ChevronLeft,
+  Warehouse, ShoppingCart, CreditCard, Receipt
 } from 'lucide-react';
 import { NavLink } from '@/components/NavLink';
 
@@ -11,6 +12,10 @@ const adminNav = [
   { title: 'Dashboard', url: '/admin', icon: LayoutDashboard },
   { title: 'RFQ Management', url: '/admin/rfqs', icon: FileText },
   { title: 'Orders', url: '/admin/orders', icon: Package },
+  { title: 'Inventory', url: '/admin/inventory', icon: Warehouse },
+  { title: 'Purchase', url: '/admin/purchase', icon: ShoppingCart },
+  { title: 'Payments', url: '/admin/payments', icon: CreditCard },
+  { title: 'Invoices', url: '/admin/invoices', icon: Receipt },
 ];
 
 const purchaserNav = [
@@ -53,7 +58,7 @@ const AppLayout = ({ children }: { children: ReactNode }) => {
           </div>
         </div>
 
-        <nav className="flex-1 p-3 space-y-1">
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {navItems.map((item) => (
             <NavLink
               key={item.url}

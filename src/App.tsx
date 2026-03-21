@@ -10,6 +10,10 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminRFQs from "./pages/AdminRFQs";
 import AdminRFQDetail from "./pages/AdminRFQDetail";
 import AdminOrders from "./pages/AdminOrders";
+import AdminInventory from "./pages/AdminInventory";
+import AdminPurchase from "./pages/AdminPurchase";
+import AdminPayments from "./pages/AdminPayments";
+import AdminInvoices from "./pages/AdminInvoices";
 import PurchaserDashboard from "./pages/PurchaserDashboard";
 import CreateRFQ from "./pages/CreateRFQ";
 import PurchaserOrders from "./pages/PurchaserOrders";
@@ -39,6 +43,10 @@ const AppRoutes = () => {
       <Route path="/admin/rfqs" element={<ProtectedRoute role="admin"><AdminRFQs /></ProtectedRoute>} />
       <Route path="/admin/rfqs/:id" element={<ProtectedRoute role="admin"><AdminRFQDetail /></ProtectedRoute>} />
       <Route path="/admin/orders" element={<ProtectedRoute role="admin"><AdminOrders /></ProtectedRoute>} />
+      <Route path="/admin/inventory" element={<ProtectedRoute role="admin"><AdminInventory /></ProtectedRoute>} />
+      <Route path="/admin/purchase" element={<ProtectedRoute role="admin"><AdminPurchase /></ProtectedRoute>} />
+      <Route path="/admin/payments" element={<ProtectedRoute role="admin"><AdminPayments /></ProtectedRoute>} />
+      <Route path="/admin/invoices" element={<ProtectedRoute role="admin"><AdminInvoices /></ProtectedRoute>} />
       
       <Route path="/purchaser" element={<ProtectedRoute role="purchaser"><PurchaserDashboard /></ProtectedRoute>} />
       <Route path="/purchaser/rfq/new" element={<ProtectedRoute role="purchaser"><CreateRFQ /></ProtectedRoute>} />
