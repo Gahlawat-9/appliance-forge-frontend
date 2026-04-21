@@ -1,73 +1,113 @@
-# Welcome to your Lovable project
+# 🏭 Appliance Forge – ERP Dashboard (Frontend)
 
-## Project info
+A modern **Factory ERP Dashboard UI** designed for managing operations across multiple roles like Admin, Purchaser, and Line Manager.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+---
 
-## How can I edit this code?
+## 🌐 Live Demo
 
-There are several ways of editing your application.
+(Will be added after deployment)
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 👥 User Roles
 
-Changes made via Lovable will be committed automatically to this repo.
+* 🧑‍💼 **Factory Admin** – Overview, management, control
+* 🛒 **Purchaser** – Handles procurement & inventory
+* 🏭 **Line Manager** – Monitors production workflow
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 🚀 Features
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+* 🔐 Role-based dashboard views
+* 📊 Interactive UI for factory operations
+* 🧾 Purchase & inventory management interface
+* 📈 Clean and responsive design
+* ⚡ Fast and modern frontend
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## ⚙️ Tech Stack
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+* **Frontend:** React.js / HTML / CSS / JavaScript
+* **Styling:** CSS / Tailwind (if used)
+* **API Integration:** REST APIs
 
-# Step 3: Install the necessary dependencies.
-npm i
+---
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## 🔗 Backend Repository
+
+👉 Add your backend link here:
+
+```
+https://github.com/Gahlawat-9/erp-backend
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 🛠️ Installation & Setup
 
-**Use GitHub Codespaces**
+1. Clone the repository:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+git clone https://github.com/Gahlawat-9/appliance-forge-frontend.git
+```
 
-## What technologies are used for this project?
+2. Navigate to project folder:
 
-This project is built with:
+```
+cd appliance-forge-frontend
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+3. Install dependencies:
 
-## How can I deploy this project?
+```
+npm install
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+4. Run the project:
 
-## Can I connect a custom domain to my Lovable project?
+```
+npm start
+```
 
-Yes, you can!
+---
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 🔌 API Configuration
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Make sure to update API base URL:
+
+```
+http://localhost:5000/api
+```
+
+(Replace with deployed backend URL after deployment)
+
+---
+
+## 📌 Project Status
+
+🚧 Currently under development
+🚀 Deployment in progress
+
+---
+
+## 💡 Future Enhancements
+
+* 🔑 Authentication & Authorization
+* 📊 Advanced analytics dashboard
+* 📱 Mobile responsiveness improvements
+* 🤖 AI-based insights (future scope)
+
+---
+
+## 👩‍💻 Author
+
+**Priyanshi Gahlawat**
+
+---
+
+## ⭐ Show Your Support
+
+If you like this project, give it a ⭐ on GitHub!
