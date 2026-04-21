@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { Send, Upload } from 'lucide-react';
+import axios from "axios";
 
 const CreateRFQ = () => {
   const { addRFQ } = useRFQ();
@@ -21,12 +22,26 @@ const CreateRFQ = () => {
     fileName: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.productName || !form.specifications || !form.expectedQuantity || !form.targetDeliveryDate) {
-      toast.error('Please fill in all required fields');
-      return;
-    }
+  const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  if (!form.productName || !form.specifications || !form.expectedQuantity || !form.targetDeliveryDate) {
+    toast.error('Please fill in all required fields');
+    return;
+  }
+
+  try {
+    // 🔥 SEND TO BACKEND
+    await axios.post("http://localhost:5000/api/orders/create", {
+      companyName: user?.company || "Test Company",
+      productName: form.productName,
+      quantity: parseInt(form.expectedQuantity),
+      rate: 100, // temporary (since no price field)
+      gst: 18,
+      totalAmount: parseInt(form.expectedQuantity) * 100
+    });
+
+    // ✅ KEEP ORIGINAL UI FLOW
     addRFQ({
       productName: form.productName,
       specifications: form.specifications,
@@ -37,9 +52,15 @@ const CreateRFQ = () => {
       purchaserName: user?.name || '',
       purchaserCompany: user?.company || '',
     });
+
     toast.success('RFQ submitted successfully!');
     navigate('/purchaser');
-  };
+
+  } catch (err) {
+    console.log(err);
+    toast.error("Backend error");
+  }
+};
 
   const updateField = (field: string, value: string) => setForm((prev) => ({ ...prev, [field]: value }));
 
